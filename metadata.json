@@ -1,0 +1,8 @@
+{
+  "name": "EDMO 360 Campaign Planner",
+  "description": "Connected University campaign planning MVP covering briefs, 5-channel media recommendations, compliant ad and landing page drafts, approval gates, role-based access control, and audit logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
