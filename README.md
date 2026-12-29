@@ -1,6 +1,6 @@
 # EDMO 360 Campaign Planner (MVP)
 
-**Live Demo:** [https://ais-pre-omi7ixpjebeuq65nytumd6-1063099680836.asia-northeast1.run.app](https://edmo-360-campaign-planner-mvp.ai.studio/)
+**Live Demo:** [https://edmo-360-campaign-planner-mvp.ai.studio/](https://edmo-360-campaign-planner-mvp.ai.studio/)
 
 Campaign planning prototype for **Connected University** (fictional institution using `@example.edu` addresses only).
 
