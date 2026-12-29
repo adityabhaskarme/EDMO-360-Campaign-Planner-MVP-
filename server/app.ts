@@ -127,8 +127,8 @@ export function createApp(options: CreateAppOptions = {}) {
     if (roleHeader !== 'marketing') {
       const deniedReason =
         roleHeader === 'admissions'
-          ? 'Forbidden: admissions role does not have access to campaign planning endpoints.'
-          : 'Forbidden: missing or unauthorized X-User-Role header. Only the marketing role has access.';
+          ? 'Unauthorized: the admissions role does not have access to the campaign planner.'
+          : 'Unauthorized: missing or invalid role. Only the marketing role has access.';
       return res.status(403).json({ error: deniedReason });
     }
 

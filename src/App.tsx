@@ -536,19 +536,9 @@ export function App() {
               <div className="bg-white border border-[#FECACA] rounded-lg p-8 max-w-xl mx-auto text-center space-y-4">
                 <ShieldAlert className="w-8 h-8 text-[#B91C1C] mx-auto" />
                 <h1 className="text-xl font-semibold text-[#111827]">
-                  403 Forbidden
+                  Unauthorized
                 </h1>
                 <p className="text-sm text-[#4B5563]">{forbiddenMessage}</p>
-                <p className="text-xs text-[#6B7280] font-mono">
-                  Sent headers: X-User-Role: {session.userRole} · X-User-Name: {session.userName}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSession(USERS[0])}
-                  className="px-4 py-2 text-sm font-medium text-white bg-[#1D3557] rounded-md hover:bg-[#152842]"
-                >
-                  Switch to marketing role
-                </button>
               </div>
             ) : loading ? (
               <div className="space-y-4">

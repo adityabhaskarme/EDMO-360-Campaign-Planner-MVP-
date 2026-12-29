@@ -52,7 +52,10 @@ export function DraftsView({
   const activeAsset =
     assets.find((a) => a.id === selectedAssetId) ?? assets[0] ?? null;
 
-  const [draftContent, setDraftContent] = useState<AssetContent | null>(null);
+  const [draftState, setDraftState] = useState<{
+    assetId: number;
+    content: AssetContent;
+  } | null>(null);
   const [dirty, setDirty] = useState(false);
   const [variant, setVariant] = useState(1);
   const [serverErrors, setServerErrors] = useState<ValidationIssue[]>([]);
@@ -61,16 +64,24 @@ export function DraftsView({
 
   useEffect(() => {
     if (activeAsset) {
-      setDraftContent(structuredClone(activeAsset.content));
+      setDraftState({
+        assetId: activeAsset.id,
+        content: structuredClone(activeAsset.content),
+      });
       setDirty(false);
       setServerErrors(activeAsset.validation.errors);
       setErrorMsg(null);
     } else {
-      setDraftContent(null);
+      setDraftState(null);
       setServerErrors([]);
       setErrorMsg(null);
     }
   }, [activeAsset?.id, activeAsset?.updated_at]);
+
+  const draftContent =
+    activeAsset && draftState?.assetId === activeAsset.id
+      ? draftState.content
+      : activeAsset?.content ?? null;
 
   if (assets.length === 0) {
     return (
@@ -167,7 +178,8 @@ export function DraftsView({
   };
 
   const patchContent = (next: AssetContent) => {
-    setDraftContent(next);
+    if (!activeAsset) return;
+    setDraftState({ assetId: activeAsset.id, content: next });
     setDirty(true);
   };
 
@@ -388,8 +400,10 @@ function AdCopyEditor({
   onChange: (next: AdCopyContent) => void;
 }) {
   const isGoogle = channel === 'Google Search';
-  const headlineOver = isGoogle && content.headline.trim().length > GOOGLE_HEADLINE_MAX;
-  const descOver = isGoogle && content.description.trim().length > GOOGLE_DESCRIPTION_MAX;
+  const headline = content.headline ?? '';
+  const description = content.description ?? '';
+  const headlineOver = isGoogle && headline.trim().length > GOOGLE_HEADLINE_MAX;
+  const descOver = isGoogle && description.trim().length > GOOGLE_DESCRIPTION_MAX;
 
   return (
     <div className="space-y-4">
@@ -404,13 +418,13 @@ function AdCopyEditor({
                 headlineOver ? 'text-[#B91C1C] font-medium' : 'text-[#6B7280]'
               }`}
             >
-              {content.headline.trim().length} / {GOOGLE_HEADLINE_MAX}
+              {headline.trim().length} / {GOOGLE_HEADLINE_MAX}
             </span>
           )}
         </div>
         <input
           type="text"
-          value={content.headline}
+          value={headline}
           onChange={(e) => onChange({ ...content, headline: e.target.value })}
           className={`w-full rounded-md border px-3 py-2 text-sm text-[#111827] ${
             headlineOver ? 'border-[#DC2626] bg-[#FEF2F2]/40' : 'border-[#D1D5DB] bg-white'
@@ -427,7 +441,7 @@ function AdCopyEditor({
                 descOver ? 'text-[#B91C1C] font-medium' : 'text-[#6B7280]'
               }`}
             >
-              {content.description.trim().length} / {GOOGLE_DESCRIPTION_MAX}
+              {description.trim().length} / {GOOGLE_DESCRIPTION_MAX}
             </span>
           )}
         </div>
@@ -583,7 +597,7 @@ function LandingPageEditor({
         </span>
         <textarea
           rows={4}
-          value={content.highlights.join('\n')}
+          value={(content.highlights ?? []).join('\n')}
           onChange={(e) =>
             onChange({
               ...content,
@@ -671,7 +685,7 @@ function RegistrationFormEditor({
         </span>
         <textarea
           rows={5}
-          value={content.fields.join('\n')}
+          value={(content.fields ?? []).join('\n')}
           onChange={(e) =>
             onChange({
               ...content,
